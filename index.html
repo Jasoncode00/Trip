@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제주 가족여행 2026 🌊</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:#0a7ea4;--teal-l:#e0f4fb;--orange:#f97316;--orange-l:#fff3e8;
+  --green:#16a34a;--green-l:#e8f5ee;--purple:#7c3aed;--purple-l:#f0ebff;
+  --red:#dc2626;--red-l:#fff0f0;--yellow:#ca8a04;--yellow-l:#fffbe6;
+  --pink:#be185d;--pink-l:#fce7f3;
+  --bg:#f0f7fa;--card:#fff;--text:#1a2e3b;--muted:#6b8a9a;--border:#d1e8f0;
+  --shadow:0 2px 16px rgba(10,126,164,.08);--r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#0a3d5c 0%,#0a7ea4 45%,#17a1c8 100%);padding:48px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-emoji{font-size:52px;display:block;margin-bottom:10px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero h1{font-size:26px;font-weight:900;color:#fff;line-height:1.3}
+.hero h1 span{color:#7fe3ff}
+.hero-meta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hero-badge{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:12px;color:#e0f7ff;font-weight:500}
+
+/* NOTICE */
+.notice-banner{margin:16px 16px 0;background:#fff8e6;border:1.5px solid #f59e0b;border-radius:var(--r);padding:14px 16px}
+.notice-banner h3{font-size:13px;font-weight:700;color:#92400e;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.notice-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:12px;color:#78350f;border-top:1px solid #fde68a}
+.notice-item:first-of-type{border-top:none}
+.notice-dot{width:6px;height:6px;border-radius:50%;background:#f59e0b;flex-shrink:0;margin-top:4px}
+
+/* INFO */
+.info-card{margin:16px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.info-card h3{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-item{background:var(--bg);border-radius:10px;padding:10px 12px}
+.info-item-label{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.info-item-value{font-size:12px;font-weight:700;color:var(--text);line-height:1.4}
+
+/* TABS */
+.tab-nav{position:sticky;top:0;z-index:100;background:rgba(240,247,250,.95);backdrop-filter:blur(12px);padding:12px 16px 8px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;padding:9px 18px;border-radius:30px;border:2px solid transparent;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;background:var(--card);color:var(--muted);box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.tab-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 4px 14px rgba(10,126,164,.35)}
+
+/* DAY SECTION */
+.day-section{display:none;padding:0 16px 32px}
+.day-section.active{display:block}
+.day-header{padding:20px 0 12px;display:flex;align-items:flex-start;gap:12px}
+.day-badge{background:var(--teal);color:#fff;border-radius:12px;padding:6px 14px;font-size:12px;font-weight:800;flex-shrink:0;margin-top:2px}
+.day-title{font-size:18px;font-weight:900;color:var(--text);line-height:1.2}
+.day-theme{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* MAP */
+.map-wrap{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px;border:1.5px solid var(--border)}
+.map-container{height:240px;width:100%}
+.map-legend{background:var(--card);padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--border)}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text)}
+.legend-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
+
+/* TIMELINE */
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),#c8e8f4)}
+.timeline-item{position:relative;padding-left:52px;margin-bottom:12px;animation:slideIn .3s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.timeline-dot{position:absolute;left:14px;top:16px;width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--teal);z-index:1;box-shadow:0 0 0 3px var(--bg)}
+.timeline-dot.meal{border-color:var(--orange)}
+.timeline-dot.snack{border-color:var(--pink)}
+.timeline-dot.stay{border-color:var(--purple)}
+.timeline-dot.transport{border-color:var(--muted)}
+.timeline-dot.event{border-color:var(--red);background:var(--red)}
+
+/* CARDS */
+.card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1.5px solid transparent;margin-bottom:0}
+.card.sightseeing{border-color:#d1eaf8}
+.card.meal{border-color:#fde4cc}
+.card.snack{border-color:var(--pink-l)}
+.card.stay{border-color:#e4d9ff}
+.card.transport{border-color:var(--border)}
+.card-inner{padding:14px}
+.card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.card-icon{font-size:22px;flex-shrink:0;line-height:1;margin-top:1px}
+.card-title-wrap{flex:1;min-width:0}
+.card-time{font-size:11px;font-weight:700;color:var(--teal);margin-bottom:2px}
+.card-name{font-size:15px;font-weight:800;color:var(--text);line-height:1.3}
+.card-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.card-rating{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--yellow);background:var(--yellow-l);padding:3px 9px;border-radius:20px;white-space:nowrap}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.tag-teal{background:var(--teal-l);color:var(--teal)}
+.tag-orange{background:var(--orange-l);color:var(--orange)}
+.tag-green{background:var(--green-l);color:var(--green)}
+.tag-purple{background:var(--purple-l);color:var(--purple)}
+.tag-pink{background:var(--pink-l);color:var(--pink)}
+.tag-yellow{background:var(--yellow-l);color:var(--yellow)}
+.tag-red{background:var(--red-l);color:var(--red)}
+.card-tip{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:11.5px;color:#4a6a7a;line-height:1.6;margin-top:6px}
+.card-tip::before{content:'💡 '}
+
+/* ALT TOGGLE */
+.alt-toggle{margin-top:8px;border-top:1px solid var(--border);padding-top:8px}
+.alt-btn{background:none;border:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--teal);cursor:pointer;display:flex;align-items:center;gap:4px;padding:0}
+.alt-btn .arrow{transition:transform .2s;display:inline-block}
+.alt-btn.open .arrow{transform:rotate(180deg)}
+.alt-content{display:none;background:#f7fbfd;border-radius:8px;padding:10px;margin-top:8px}
+.alt-content.visible{display:block}
+.alt-content .alt-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.alt-content .alt-desc{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* SNACK */
+.snack-section{background:linear-gradient(135deg,#fff0f9 0%,#fff5fb 100%);border:1.5px solid #f9a8d4;border-radius:14px;padding:14px;margin-bottom:12px}
+.snack-section h4{font-size:13px;font-weight:800;color:var(--pink);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.snack-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--pink-l)}
+.snack-item:first-of-type{border-top:none}
+.snack-emoji{font-size:24px;flex-shrink:0}
+.snack-name{font-size:13px;font-weight:700;color:var(--text)}
+.snack-where{font-size:11px;color:var(--teal);font-weight:600;margin-bottom:2px}
+.snack-desc{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* EVENTS */
+.event-card{border-radius:14px;padding:16px;margin-bottom:12px}
+.event-bbq{background:linear-gradient(135deg,#fff1f1 0%,#fff8f4 100%);border:2px solid #fca5a5}
+.event-hoe{background:linear-gradient(135deg,#f0fbff 0%,#f5fffd 100%);border:2px solid #67e8f9}
+.event-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.event-emoji{font-size:32px}
+.event-title{font-size:17px;font-weight:900;color:var(--text)}
+.event-subtitle{font-size:12px;color:var(--muted);margin-top:1px}
+.event-menu{display:flex;flex-wrap:wrap;gap:6px}
+.menu-chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.chip-red{background:#fee2e2;color:#b91c1c}
+.chip-blue{background:#dbeafe;color:#1d4ed8}
+
+/* FLIGHT */
+.flight-card{background:linear-gradient(135deg,#0a3d5c 0%,#0a7ea4 100%);border-radius:14px;padding:16px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.flight-city{font-size:18px;font-weight:900}
+.flight-arrow{font-size:16px;color:#7fe3ff;margin:0 6px}
+.flight-time{font-size:13px;color:#b3e4f5;margin-top:2px}
+.flight-tag{background:rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600}
+
+/* ACCOM */
+.accom-card{background:linear-gradient(135deg,#f5f0ff 0%,#fdf8ff 100%);border:1.5px solid #c4b5fd;border-radius:14px;padding:14px;margin-bottom:12px}
+.accom-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.accom-detail{font-size:12px;color:#6b21a8;line-height:1.6}
+
+/* SECTION LABEL */
+.section-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* NEW BADGE */
+.new-badge{display:inline-block;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:5px;vertical-align:middle}
+
+/* HOE SHOP */
+.hoe-shop{background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #a5f3fc;margin-top:10px}
+.hoe-shop-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px}
+
+/* TIPS */
+.tips-card{margin:0 16px 32px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.tips-header{background:linear-gradient(135deg,#0a3d5c,#0a7ea4);padding:14px 16px;display:flex;align-items:center;gap:10px}
+.tips-header h3{font-size:15px;font-weight:800;color:#fff}
+.tips-body{padding:14px 16px}
+.tip-category{margin-bottom:14px}
+.tip-cat-title{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.tip-list{list-style:none}
+.tip-list li{font-size:12.5px;color:#374151;line-height:1.7;padding-left:14px;position:relative}
+.tip-list li::before{content:'•';position:absolute;left:0;color:var(--teal);font-weight:900}
+
+/* BACK TO TOP */
+.back-to-top{position:fixed;bottom:20px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 4px 16px rgba(10,126,164,.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;z-index:200}
+.back-to-top.visible{opacity:1}
+.review-link{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:6px 12px;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:20px;font-size:11.5px;font-weight:700;color:#0369a1;text-decoration:none;transition:all .2s}
+.review-link:hover{background:#e0f2fe;border-color:#7dd3fc}
+.review-link-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+@media(min-width:480px){.hero h1{font-size:30px}.info-grid{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:640px){.day-section,.notice-banner,.info-card,.tips-card{max-width:600px;margin-left:auto;margin-right:auto}.tab-nav{justify-content:center}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-emoji">🌊</span>
+  <h1>제주도 <span>가족여행</span><br>2026</h1>
+  <div class="hero-meta">
+    <span class="hero-badge">📅 5/31 ~ 6/3</span>
+    <span class="hero-badge">👨‍👩‍👧‍👦 7인 가족</span>
+    <span class="hero-badge">🚗 카니발</span>
+    <span class="hero-badge">🏠 무문스테이</span>
+  </div>
+</div>
+
+<div class="notice-banner">
+  <h3>⚠️ 꼭 확인할 사항</h3>
+  <div class="notice-item"><div class="notice-dot"></div><div><strong>올래국수 (5/31 점심)</strong> — 라스트오더 <strong>14:50</strong>, 공항 도착 후 바로 이동 권장. 주말 웨이팅 있음</div></div>
+  <div class="notice-item"><div class="notice-dot"></div><div><strong>순천미향 산방산본점 (5/31 저녁)</strong> — 목요일 휴무, 라스트오더 19:00, 18시 전 입장 권장. 네이버 예약 권장</div></div>
+  <div class="notice-item"><div class="notice-dot"></div><div><strong>동복리 해녀촌 (6/1 점심)</strong> — 매월 둘째·넷째 화요일 휴무, 9:00 오픈 · 064-783-5438</div></div>
+  <div class="notice-item"><div class="notice-dot"></div><div><strong>갈치왕 중문점 (6/2 점심)</strong> — 브레이크타임 15:00~17:00, 오픈 10:30. 웨이팅 있을 수 있음</div></div>
+  <div class="notice-item"><div class="notice-dot"></div><div><strong>카멜리아힐 (6/2)</strong> — 클룩 사전 구매 시 할인</div></div>
+  <div class="notice-item"><div class="notice-dot"></div><div><strong>바다수산 (6/2 회 포장)</strong> — 방문 전 전화 확인 · 010-2350-0477</div></div>
+  <div class="notice-item"><div class="notice-dot"></div><div><strong>숙소 진입로</strong> — 밤에 좁고 어두움, 매일 <strong>20:00 전 귀가</strong> 권장</div></div>
+</div>
+
+<div class="info-card">
+  <h3>여행 정보</h3>
+  <div class="info-grid">
+    <div class="info-item"><div class="info-item-label">여행 인원</div><div class="info-item-value">7명 (3세대)</div></div>
+    <div class="info-item"><div class="info-item-label">숙소</div><div class="info-item-value">무문스테이 독채</div></div>
+    <div class="info-item"><div class="info-item-label">출발 항공</div><div class="info-item-value">김포→제주 11:00</div></div>
+    <div class="info-item"><div class="info-item-label">귀환 항공</div><div class="info-item-value">제주→김포 14:30</div></div>
+    <div class="info-item"><div class="info-item-label">이동 수단</div><div class="info-item-value">카니발 7인승</div></div>
+    <div class="info-item"><div class="info-item-label">공항→숙소</div><div class="info-item-value">약 40분 소요</div></div>
+  </div>
+</div>
+
+<div class="tab-nav" id="tabNav">
+  <button class="tab-btn active" onclick="showDay('day1',this)">✈️ 5/31</button>
+  <button class="tab-btn" onclick="showDay('day2',this)">🌅 6/1</button>
+  <button class="tab-btn" onclick="showDay('day3',this)">🌸 6/2</button>
+  <button class="tab-btn" onclick="showDay('day4',this)">🛫 6/3</button>
+</div>
+
+<!-- ===== DAY 1 ===== -->
+<div class="day-section active" id="day1">
+  <div class="day-header">
+    <div class="day-badge">DAY 1</div>
+    <div><div class="day-title">5월 31일 일요일</div><div class="day-theme">✈️ 도착 → 서쪽 해안 드라이브</div></div>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map-day1" class="map-container"></div>
+    <div class="map-legend" id="legend-day1"></div>
+  </div>
+
+  <div class="flight-card">
+    <div>
+      <div style="display:flex;align-items:center"><span class="flight-city">김포</span><span class="flight-arrow">✈️→</span><span class="flight-city">제주</span></div>
+      <div class="flight-time">11:00 출발 → 12:10 도착</div>
+    </div>
+    <div class="flight-tag">출발</div>
+  </div>
+
+  <div class="section-label">🕐 일정</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot meal"></div>
+      <div class="card meal">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🍜</span>
+            <div class="card-title-wrap"><div class="card-time">13:00 · 점심</div><div class="card-name">올래국수</div></div>
+            <div class="card-rating">★ 4.3</div>
+          </div>
+          <div class="card-desc">제주 고기국수 전문점. 돼지사골육수 + 중면. 수요미식회 방영, 제주 고기국수 다이닝코드 1위. 공항에서 10분. 어르신·아이 모두 부담없는 맛.</div>
+          <div class="tag-row"><span class="tag tag-teal">제주 향토음식</span><span class="tag tag-orange">공항 10분</span><span class="tag tag-green">다이닝코드 1위</span></div>
+          <div class="card-tip">⏰ 오전 8:20 오픈, <strong>라스트오더 14:50</strong> — 공항 도착 후 바로 가기 딱. 주말 웨이팅 있으므로 도착 즉시 이동 권장.</div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://search.naver.com/search.naver?where=blog&query=%EC%98%AC%EB%9E%98%EA%B5%AD%EC%88%98+%EC%A0%9C%EC%A3%BC+%EA%B3%A0%EA%B8%B0%EA%B5%AD%EC%88%98" target="_blank">📸 네이버 블로그 리뷰</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/%EC%98%AC%EB%9E%98%EA%B5%AD%EC%88%98%20%EC%A0%9C%EC%A3%BC" target="_blank">🗺️ 네이버지도</a>
+          </div>
+          <div class="alt-toggle">
+            <button class="alt-btn" onclick="toggleAlt(this)"><span>대안 보기</span><span class="arrow"> ▼</span></button>
+            <div class="alt-content">
+              <div class="alt-name">🐟 고집돌우럭 제주공항점</div>
+              <div class="alt-desc">제주 자연산 우럭조림 + 옥돔구이 한상차림. 낭푼밥 포함. 공항에서 10분. 어르신 취향 저격.</div>
+              <a class="review-link" href="https://search.naver.com/search.naver?where=blog&query=%EA%B3%A0%EC%A7%91%EB%8F%8C%EC%9A%B0%EB%9F%AD+%EC%A0%9C%EC%A3%BC%EA%B3%B5%ED%95%AD" target="_blank">📸 네이버 블로그 리뷰</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%EA%B3%A0%EC%A7%91%EB%8F%8C%EC%9A%B0%EB%9F%AD%20%EC%A0%9C%EC%A3%BC%EA%B3%B5%ED%95%AD" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🌿</span>
+            <div class="card-title-wrap"><div class="card-time">14:30 · 관광</div><div class="card-name">한림공원</div></div>
+            <div class="card-rating">★ 4.4</div>
+          </div>
+          <div class="card-desc">아열대 식물·협재굴·쌍용굴·민속마을 한 번에. 평지 산책로. 약 1.5시간.</div>
+          <div class="tag-row"><span class="tag tag-green">어르신 OK</span><span class="tag tag-teal">평지 산책</span><span class="tag tag-purple">동굴 체험</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot stay"></div>
+      <div class="accom-card">
+        <div class="accom-title">🏠 무문스테이 체크인 <span style="font-size:12px;color:#7c3aed;font-weight:600">17:00</span></div>
+        <div class="accom-detail">서귀포시 안덕면 덕수리 2772-9 · 독채 · 7인 OK<br>공항에서 약 40분 (평화로)</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🌅</span>
+            <div class="card-title-wrap"><div class="card-time">18:00 · 일몰 핫플</div><div class="card-name">사계해변 <span class="new-badge">NEW</span></div></div>
+          </div>
+          <div class="card-desc">산방산·형제섬 배경 일몰 성지. 숙소에서 10분. 5월 말 일몰 약 19:20~19:40.</div>
+          <div class="tag-row"><span class="tag tag-orange">일몰 명소</span><span class="tag tag-teal">숙소 10분</span><span class="tag tag-green">무료</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot meal"></div>
+      <div class="card meal">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🥩</span>
+            <div class="card-title-wrap"><div class="card-time">19:30 · 저녁</div><div class="card-name">순천미향 산방산본점</div></div>
+            <div class="card-rating">★ 4.4</div>
+          </div>
+          <div class="card-desc">제주 제왕삼합 (전복·문어·흑돼지). 3세대 모두 즐길 수 있는 대표 로컬 맛집.</div>
+          <div class="tag-row"><span class="tag tag-red">⚠️ 예약 필수</span><span class="tag tag-orange">목요일 휴무</span><span class="tag tag-yellow">라스트오더 19:00</span></div>
+          <div class="card-tip">주말 웨이팅 많음. 18시 전 입장 권장.</div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://www.diningcode.com/profile.php?rid=RbpDgsWJ8yLY" target="_blank">📸 리뷰·메뉴 보기</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/%EC%88%98%EC%B2%9C%EB%AF%B8%ED%96%A5%20%EC%82%B0%EB%B0%A9%EC%82%B0" target="_blank">🗺️ 네이버지도</a>
+          </div>
+          <div class="alt-toggle">
+            <button class="alt-btn" onclick="toggleAlt(this)"><span>대안 보기</span><span class="arrow"> ▼</span></button>
+            <div class="alt-content"><div class="alt-name">🌊 ONE AND ONLY ★4.2</div><div class="alt-desc">산방산·바다뷰 파스타·브런치 카페레스토랑.</div>
+              <a class="review-link" href="https://map.naver.com/v5/search/ONE%20AND%20ONLY%20%EC%82%B0%EB%B0%A9%EC%82%B0%20%EC%A0%9C%EC%A3%BC" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot transport"></div>
+      <div class="card transport">
+        <div class="card-inner">
+          <div class="card-top"><span class="card-icon">🏠</span><div class="card-title-wrap"><div class="card-time">20:30 · 귀가</div><div class="card-name">숙소 복귀</div></div></div>
+          <div class="card-tip">진입로 좁고 어두우니 20:00 이전 출발.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 2 ===== -->
+<div class="day-section" id="day2">
+  <div class="day-header">
+    <div class="day-badge">DAY 2</div>
+    <div><div class="day-title">6월 1일 월요일</div><div class="day-theme">🌅 동쪽 일주 + 🥩 바베큐 파티</div></div>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map-day2" class="map-container"></div>
+    <div class="map-legend" id="legend-day2"></div>
+  </div>
+
+  <div class="section-label">🍳 아침</div>
+  <div class="card meal" style="margin-bottom:12px">
+    <div class="card-inner">
+      <div class="card-top">
+        <span class="card-icon">🍜</span>
+        <div class="card-title-wrap"><div class="card-time">08:00 · 아침</div><div class="card-name">중문수두리보말칼국수</div></div>
+        <div class="card-rating">★ 4.6</div>
+      </div>
+      <div class="card-desc">보말칼국수·보말죽. 08:00 오픈. 숙소에서 7분 거리.</div>
+      <div class="review-link-row">
+        <a class="review-link" href="https://map.naver.com/v5/search/%EC%A4%91%EB%AC%B8%EC%88%98%EB%91%90%EB%A6%AC%EB%B3%B4%EB%A7%90%EC%B9%BC%EA%B5%AD%EC%88%98" target="_blank">🗺️ 네이버지도</a>
+      </div>
+      <div class="alt-toggle">
+        <button class="alt-btn" onclick="toggleAlt(this)"><span>숙소 해결로 대체</span><span class="arrow"> ▼</span></button>
+        <div class="alt-content"><div class="alt-name">🥖 숙소에서 간단히</div><div class="alt-desc">빵·과일. 성산까지 1.5시간이므로 일찍 출발할수록 여유.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">🕐 일정</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🏖️</span>
+            <div class="card-title-wrap"><div class="card-time">10:00 · 관광</div><div class="card-name">광치기해변 <span class="new-badge">NEW</span></div></div>
+            <div class="card-rating">★ 4.6</div>
+          </div>
+          <div class="card-desc">성산일출봉 배경 드라마 촬영지. 올레 1코스 시작점. 약 30분 산책.</div>
+          <div class="tag-row"><span class="tag tag-teal">인스타 핫플</span><span class="tag tag-green">무료</span><span class="tag tag-purple">드라마 촬영지</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🏔️</span>
+            <div class="card-title-wrap"><div class="card-time">10:30 · 관광</div><div class="card-name">성산일출봉</div></div>
+            <div class="card-rating">★ 4.7</div>
+          </div>
+          <div class="card-desc">유네스코 세계자연유산. 어르신은 입구 해녀공연 관람, 젊은이·아이는 정상 등반 (왕복 50분).</div>
+          <div class="tag-row"><span class="tag tag-teal">UNESCO 유산</span><span class="tag tag-green">해녀공연</span><span class="tag tag-orange">등반 50분</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot snack"></div>
+      <div class="card snack">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🍦</span>
+            <div class="card-title-wrap"><div class="card-time">성산일출봉 후 · 간식</div><div class="card-name">Cali Soft Serve</div></div>
+            <div class="card-rating">★ 4.8</div>
+          </div>
+          <div class="card-desc">성산일출봉 입구 바로 앞. <strong>우도 땅콩 소프트</strong>가 시그니처. "젤라토보다 맛있다" 리뷰.</div>
+          <div class="tag-row"><span class="tag tag-pink">우도 땅콩</span><span class="tag tag-teal">제주 한정</span></div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://www.google.com/maps/place/?q=place_id:ChIJa20oAj0VDTURFoHOPkr673k" target="_blank">📸 구글지도 리뷰</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/Cali%20Soft%20Serve%20%EC%84%B1%EC%82%B0" target="_blank">🗺️ 네이버지도</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot meal"></div>
+      <div class="card meal">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🌊</span>
+            <div class="card-title-wrap"><div class="card-time">12:30 · 점심</div><div class="card-name">동복리 해녀촌</div></div>
+            <div class="card-rating">★ 4.0</div>
+          </div>
+          <div class="card-desc">구좌읍 동복리, 해녀가 직접 운영하는 수산 식당. 전복죽·성게미역국·생선회·물회. 바다 바로 앞 로컬 맛집. 성산에서 북쪽 30분.</div>
+          <div class="tag-row"><span class="tag tag-teal">해녀 직영</span><span class="tag tag-orange">화요일 휴무</span><span class="tag tag-green">바다 바로 앞</span></div>
+          <div class="card-tip">9:00 오픈. 매월 둘째·넷째 화요일 휴무. 📞 064-783-5438. 라스트오더 18:30.</div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://www.diningcode.com/profile.php?rid=okWxXUBTOFHQ" target="_blank">📸 리뷰·메뉴 보기</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/%EB%8F%99%EB%B3%B5%EB%A6%AC%20%ED%95%B4%EB%85%80%EC%B4%8C%20%EA%B5%AC%EC%A2%8C%EC%9D%8D" target="_blank">🗺️ 네이버지도</a>
+          </div>
+          <div class="alt-toggle">
+            <button class="alt-btn" onclick="toggleAlt(this)"><span>대안 보기</span><span class="arrow"> ▼</span></button>
+            <div class="alt-content">
+              <div class="alt-name">🍲 온평바다한그릇 성산본점</div>
+              <div class="alt-desc">해물뚝배기. 성산읍 온평리, 오픈 11시. 어르신 부담 없는 메뉴.</div>
+              <a class="review-link" href="https://map.naver.com/v5/search/%EC%98%A8%ED%8F%89%EB%B0%94%EB%8B%A4%ED%95%9C%EA%B7%B8%EB%A6%87%20%EC%84%B1%EC%82%B0%EB%B3%B8%EC%A0%90" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🌊</span>
+            <div class="card-title-wrap"><div class="card-time">14:00 · 관광</div><div class="card-name">섭지코지</div></div>
+            <div class="card-rating">★ 4.4</div>
+          </div>
+          <div class="card-desc">등대까지 평지 산책 40분. 성산일출봉·한라산 동시 조망.</div>
+          <div class="tag-row"><span class="tag tag-green">어르신 OK</span><span class="tag tag-teal">주차비 소액</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot snack"></div>
+      <div class="card snack">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🥐</span>
+            <div class="card-title-wrap"><div class="card-time">섭지코지 끝 · 간식</div><div class="card-name">Floyeast Bakery Cafe</div></div>
+            <div class="card-rating">★ 4.1</div>
+          </div>
+          <div class="card-desc">섭지코지 끝 등대 옆 270도 통유리 오션뷰 베이커리. 감귤 케이크·파이.</div>
+          <div class="tag-row"><span class="tag tag-teal">270도 오션뷰</span><span class="tag tag-yellow">6시 이후 50% 할인</span></div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://www.google.com/maps/place/?q=place_id:ChIJf0WtBgATDTURY6zLJApekG4" target="_blank">📸 구글지도 리뷰</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/Floyeast%20%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80" target="_blank">🗺️ 네이버지도</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🏖️</span>
+            <div class="card-title-wrap"><div class="card-time">16:00 · 관광</div><div class="card-name">표선해비치해변 <span class="new-badge">NEW</span></div></div>
+          </div>
+          <div class="card-desc">에메랄드 원형 백사장. 수심 얕고 파도 잔잔해 아이 물놀이 최적.</div>
+          <div class="tag-row"><span class="tag tag-teal">원형 백사장</span><span class="tag tag-green">아이 물놀이</span><span class="tag tag-yellow">무료</span></div>
+          <div class="card-tip">수영복·타월 미리 준비.</div>
+          <div class="alt-toggle">
+            <button class="alt-btn" onclick="toggleAlt(this)"><span>🦌 노루생태공원 추가 (대안)</span><span class="arrow"> ▼</span></button>
+            <div class="alt-content">
+              <div class="alt-name">🦌 노루생태공원 (표선면 가시리)</div>
+              <div class="alt-desc">표선해비치에서 차로 15분. 야생 노루 먹이주기 체험. 입장료 성인 1,000원으로 매우 저렴. 아이·어르신 모두 좋아하는 힐링 스팟. 운영 09:00~18:00.</div>
+              <a class="review-link" href="https://search.naver.com/search.naver?where=blog&query=%EB%85%B8%EB%A3%A8%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90+%EC%A0%9C%EC%A3%BC" target="_blank">📸 네이버 블로그 리뷰</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%EB%85%B8%EB%A3%A8%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90%20%EC%A0%9C%EC%A3%BC%20%ED%91%9C%EC%84%A0" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot transport"></div>
+      <div class="card transport">
+        <div class="card-inner">
+          <div class="card-top"><span class="card-icon">🛒</span><div class="card-title-wrap"><div class="card-time">17:30 · 장보기</div><div class="card-name">마트 (바베큐 재료)</div></div></div>
+          <div class="card-desc">표선 인근 이마트24 or GS25. 삼겹살·목살·소시지·채소·쌈장.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot event"></div>
+      <div class="event-card event-bbq">
+        <div class="event-header"><span class="event-emoji">🥩</span><div><div class="event-title">바베큐 파티</div><div class="event-subtitle">19:30 · 숙소 야외</div></div></div>
+        <div class="event-menu"><span class="menu-chip chip-red">삼겹살</span><span class="menu-chip chip-red">목살</span><span class="menu-chip chip-red">소시지</span><span class="menu-chip chip-red">채소구이</span></div>
+        <div style="font-size:12px;color:#7f1d1d;margin-top:10px;line-height:1.6">고기 집중. 회는 내일 저녁으로 분리.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== DAY 3 ===== -->
+<div class="day-section" id="day3">
+  <div class="day-header">
+    <div class="day-badge">DAY 3</div>
+    <div><div class="day-title">6월 2일 화요일</div><div class="day-theme">🌸 중문·서귀포 권역 + 🐟 회 파티</div></div>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map-day3" class="map-container"></div>
+    <div class="map-legend" id="legend-day3"></div>
+  </div>
+
+  <div class="section-label">🍳 아침</div>
+  <div class="card meal" style="margin-bottom:12px">
+    <div class="card-inner">
+      <div class="card-top">
+        <span class="card-icon">☕</span>
+        <div class="card-title-wrap"><div class="card-time">09:30 · 아침</div><div class="card-name">Hueilot 카페</div></div>
+        <div class="card-rating">★ 4.4</div>
+      </div>
+      <div class="card-desc">안덕면 바다뷰 베이커리 카페. 10:00 오픈. 숙소 10분.</div>
+      <div class="review-link-row">
+        <a class="review-link" href="https://map.naver.com/v5/search/Hueilot%20%EC%A0%9C%EC%A3%BC%20%EC%95%88%EB%8D%95" target="_blank">🗺️ 네이버지도</a>
+      </div>
+      <div class="alt-toggle">
+        <button class="alt-btn" onclick="toggleAlt(this)"><span>숙소 해결로 대체</span><span class="arrow"> ▼</span></button>
+        <div class="alt-content"><div class="alt-name">🍖 전날 바베큐 남은 것 활용</div><div class="alt-desc">간단히 데워서 숙소에서 해결.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">🕐 일정</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🌸</span>
+            <div class="card-title-wrap"><div class="card-time">10:30 · 관광</div><div class="card-name">카멜리아힐</div></div>
+            <div class="card-rating">★ 4.2</div>
+          </div>
+          <div class="card-desc">6월 초 수국 절정. 인스타 핫플. 숙소에서 10분. 데크·평지 산책로.</div>
+          <div class="tag-row"><span class="tag tag-pink">수국 절정 🌸</span><span class="tag tag-green">어르신 OK</span><span class="tag tag-teal">숙소 10분</span><span class="tag tag-yellow">클룩 할인</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot snack"></div>
+      <div class="card snack">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🍦</span>
+            <div class="card-title-wrap"><div class="card-time">카멜리아힐 내 · 간식</div><div class="card-name">카멜리아힐 카페</div></div>
+          </div>
+          <div class="card-desc"><strong>감귤 젤라토·귤 케이크</strong>. 수국 배경 인생샷과 함께.</div>
+          <div class="tag-row"><span class="tag tag-orange">감귤 젤라토</span><span class="tag tag-pink">수국 배경 인생샷</span></div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://www.google.com/maps/place/?q=place_id:ChIJAdqBXXVbDDURL7m9RxFObeo" target="_blank">📸 카멜리아힐 리뷰</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/%EC%B9%B4%EB%A9%9C%EB%A6%AC%EC%95%84%ED%9E%90%20%EC%A0%9C%EC%A3%BC" target="_blank">🗺️ 네이버지도</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot meal"></div>
+      <div class="card meal">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🐟</span>
+            <div class="card-title-wrap"><div class="card-time">12:30 · 점심</div><div class="card-name">갈치왕 중문점</div></div>
+            <div class="card-rating">★ 4.9</div>
+          </div>
+          <div class="card-desc">서귀포수협에서 매일 직접 공급받는 제주 은갈치 전문. 갈치구이·갈치조림 세트. 뼈 발라줌. 카멜리아힐에서 차로 5분. 단체석 있어 7인 OK.</div>
+          <div class="tag-row"><span class="tag tag-teal">제주 은갈치</span><span class="tag tag-orange">뼈 발라줌</span><span class="tag tag-green">카멜리아힐 5분</span></div>
+          <div class="card-tip">리뷰 1,243개 ★4.6 유지. 갈치구이·조림 세트 2인 이상 주문. 오픈 10:30.</div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://www.diningcode.com/profile.php?rid=Ef9Ao3Tg3Ap1" target="_blank">📸 리뷰·메뉴 보기</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/%EA%B0%88%EC%B9%98%EC%99%95%20%EC%A0%9C%EC%A3%BC%20%EC%A4%91%EB%AC%B8" target="_blank">🗺️ 네이버지도</a>
+          </div>
+          <div class="alt-toggle">
+            <button class="alt-btn" onclick="toggleAlt(this)"><span>대안 보기</span><span class="arrow"> ▼</span></button>
+            <div class="alt-content">
+              <div class="alt-name">🐷 화고 ★4.6</div>
+              <div class="alt-desc">서귀포 흑돼지 근고기 전문. 다이닝코드 서귀포 흑돼지 상위권. 카멜리아힐 근처 동선. 웨이팅 짧음.</div>
+              <a class="review-link" href="https://search.naver.com/search.naver?where=blog&query=%ED%99%94%EA%B3%A0+%EC%A0%9C%EC%A3%BC+%ED%9D%91%EB%8F%BC%EC%A7%80" target="_blank">📸 네이버 블로그 리뷰</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%ED%99%94%EA%B3%A0%20%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🪨</span>
+            <div class="card-title-wrap"><div class="card-time">14:00 · 관광</div><div class="card-name">대포 주상절리</div></div>
+            <div class="card-rating">★ 4.4</div>
+          </div>
+          <div class="card-desc">육각형 현무암 절벽. 30분 코스.</div>
+          <div class="tag-row"><span class="tag tag-teal">30분 코스</span><span class="tag tag-green">어르신 OK</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🌊</span>
+            <div class="card-title-wrap"><div class="card-time">15:00 · 관광</div><div class="card-name">외돌개 <span class="new-badge">NEW</span></div></div>
+            <div class="card-rating">★ 4.4</div>
+          </div>
+          <div class="card-desc">서귀포 기암절벽. 올레 7코스. 한라산·형제섬 전망. 30~40분 산책.</div>
+          <div class="tag-row"><span class="tag tag-teal">올레 7코스</span><span class="tag tag-green">무료</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">💧</span>
+            <div class="card-title-wrap"><div class="card-time">16:30 · 관광</div><div class="card-name">천지연 폭포</div></div>
+            <div class="card-rating">★ 4.4</div>
+          </div>
+          <div class="card-desc">평지 산책로. 어르신 부담 없음. 난대림 터널 사이 폭포.</div>
+          <div class="tag-row"><span class="tag tag-green">어르신 OK</span><span class="tag tag-teal">평지 산책</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🌉</span>
+            <div class="card-title-wrap"><div class="card-time">17:30 · 야경 핫플</div><div class="card-name">새연교·새섬 <span class="new-badge">NEW</span></div></div>
+            <div class="card-rating">★ 4.4</div>
+          </div>
+          <div class="card-desc">서귀포 랜드마크 아치 다리. 야간 조명 운영 22시까지. 40분 섬 산책.</div>
+          <div class="tag-row"><span class="tag tag-teal">야경 핫플</span><span class="tag tag-green">무료</span><span class="tag tag-purple">22시까지</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot transport"></div>
+      <div class="card transport">
+        <div class="card-inner">
+          <div class="card-top"><span class="card-icon">🛒</span><div class="card-title-wrap"><div class="card-time">18:30 · 시장</div><div class="card-name">서귀포 매일올레시장</div></div><div class="card-rating">★ 4.1</div></div>
+          <div class="card-desc">기념품·간식. 바다수산에서 회 포장 픽업.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot snack"></div>
+      <div class="snack-section">
+        <h4>🍊 올레시장 간식 타임</h4>
+        <div class="snack-item">
+          <span class="snack-emoji">🥟</span>
+          <div><div class="snack-where">강통덕 (올레시장 명물) ★4.1</div>
+            <div class="snack-name">흑돼지 찐빵 (3개 10,000원)</div>
+            <div class="snack-desc">흑돼지·랍스터·파치즈. 현장 즉석. 아이 거부감 없음.</div>
+            <div class="review-link-row" style="margin-top:6px">
+              <a class="review-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ4QSSHoRTDDUR2CnZO26rZYU" target="_blank">📸 구글지도 리뷰</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%EA%B0%95%ED%86%B5%EB%8D%95%20%EC%84%9C%EA%B7%80%ED%8F%AC%20%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
+        <div class="snack-item">
+          <span class="snack-emoji">🍊</span>
+          <div><div class="snack-where">올레시장 노점</div><div class="snack-name">감귤 탕후루</div><div class="snack-desc">제주 한정 감귤 탕후루. 초등학생 최애.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card" style="border-color:#a5f3fc;margin-bottom:0">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🐟</span>
+            <div class="card-title-wrap"><div class="card-time">올레시장 내 · 회 포장</div><div class="card-name">바다수산</div></div>
+            <div class="card-rating">★ 4.4</div>
+          </div>
+          <div class="card-desc">올레시장 2번 출구. 고등어+방어+오징어+갯가재 조합 포장 전문. 채소·소스까지 챙겨줌.</div>
+          <div class="tag-row"><span class="tag tag-teal">포장 전문</span><span class="tag tag-yellow">📞 010-2350-0477</span></div>
+          <div class="card-tip">시장 구경 마지막에 픽업 → 숙소 40분 이내 도착.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot event"></div>
+      <div class="event-card event-hoe">
+        <div class="event-header"><span class="event-emoji">🐟</span><div><div class="event-title">회 파티</div><div class="event-subtitle">20:30 · 숙소</div></div></div>
+        <div class="event-menu"><span class="menu-chip chip-blue">고등어회</span><span class="menu-chip chip-blue">방어회</span><span class="menu-chip chip-blue">오징어</span><span class="menu-chip chip-blue">갯가재</span></div>
+        <div style="font-size:12px;color:#164e63;margin-top:10px;line-height:1.6">올레시장 포장 픽업 후 숙소에서 여유롭게.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== DAY 4 ===== -->
+<div class="day-section" id="day4">
+  <div class="day-header">
+    <div class="day-badge">DAY 4</div>
+    <div><div class="day-title">6월 3일 수요일</div><div class="day-theme">🛫 오설록 들러 복귀</div></div>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map-day4" class="map-container"></div>
+    <div class="map-legend" id="legend-day4"></div>
+  </div>
+
+  <div class="section-label">🍳 아침</div>
+  <div class="card meal" style="margin-bottom:12px">
+    <div class="card-inner">
+      <div class="card-top">
+        <span class="card-icon">🥘</span>
+        <div class="card-title-wrap"><div class="card-time">09:00 · 아침</div><div class="card-name">Pure Doombi</div></div>
+        <div class="card-rating">★ 4.4</div>
+      </div>
+      <div class="card-desc">두부전골·두부구이. 07:30 오픈. 공항 15분.</div>
+      <div class="review-link-row">
+        <a class="review-link" href="https://map.naver.com/v5/search/Pure%20Doombi%20%EC%A0%9C%EC%A3%BC" target="_blank">🗺️ 네이버지도</a>
+      </div>
+      <div class="alt-toggle">
+        <button class="alt-btn" onclick="toggleAlt(this)"><span>대안 보기</span><span class="arrow"> ▼</span></button>
+        <div class="alt-content"><div class="alt-name">🍲 우진해장국 ★4.4</div><div class="alt-desc">06:00 오픈. 고사리 해장국. 전날 회 파티 후 해장으로 딱.</div>
+              <a class="review-link" href="https://www.diningcode.com/list.dc?query=%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EC%A0%9C%EC%A3%BC" target="_blank">📸 리뷰 보기</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EC%A0%9C%EC%A3%BC" target="_blank">🗺️ 네이버지도</a>
+            </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">🕐 일정</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot stay"></div>
+      <div class="accom-card">
+        <div class="accom-title">🏠 무문스테이 체크아웃 <span style="font-size:12px;color:#7c3aed;font-weight:600">09:30</span></div>
+        <div class="accom-detail">짐 정리·카니발 적재 후 출발</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="card sightseeing">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🍵</span>
+            <div class="card-title-wrap"><div class="card-time">10:00 · 관광·쇼핑</div><div class="card-name">오설록 티뮤지엄</div></div>
+            <div class="card-rating">★ 4.1</div>
+          </div>
+          <div class="card-desc">숙소에서 15분. 공항 가는 길. 제주 녹차밭·기념품·카페. 무료 입장.</div>
+          <div class="tag-row"><span class="tag tag-green">무료 입장</span><span class="tag tag-teal">공항 가는 길</span><span class="tag tag-orange">기념품 쇼핑</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot snack"></div>
+      <div class="card snack">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🍵</span>
+            <div class="card-title-wrap"><div class="card-time">오설록 내 · 간식</div><div class="card-name">말차 소프트 + 귤 마들렌</div></div>
+          </div>
+          <div class="card-desc">직영 제주 녹차 원료. 귤 마들렌과 세트가 베스트 조합.</div>
+          <div class="tag-row"><span class="tag tag-green">직영 원료</span><span class="tag tag-pink">귤 마들렌</span></div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://www.google.com/maps/place/?q=place_id:ChIJEczrGRJdDDUR0cpD2okSp7g" target="_blank">📸 오설록 리뷰</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/%EC%98%A4%EC%84%A4%EB%A1%9D%20%ED%8B%B0%EB%AE%A4%EC%A7%80%EC%97%84" target="_blank">🗺️ 네이버지도</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot snack"></div>
+      <div class="card snack">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🍡</span>
+            <div class="card-title-wrap"><div class="card-time">공항 전 · 기념품</div><div class="card-name">떡순이 오메기떡</div></div>
+            <div class="card-rating">★ 4.8</div>
+          </div>
+          <div class="card-desc">팥·흑임자·크림·견과류 선택 가능. 로컬 현지인들이 더 유명하게 아는 곳.</div>
+          <div class="tag-row"><span class="tag tag-orange">제주 전통</span><span class="tag tag-teal">공항 근처</span><span class="tag tag-purple">선물 겸용</span></div>
+          <div class="card-tip">당일 만든 것이 제일 맛있음. 지인 선물로 베스트.</div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ2VHkfC_7DDURREhybakM2lU" target="_blank">📸 구글지도 리뷰</a>
+            <a class="review-link" href="https://map.naver.com/v5/search/%EB%96%A1%EC%88%9C%EC%9D%B4%EC%98%A4%EB%A9%94%EA%B8%B0%20%EC%A0%9C%EC%A3%BC" target="_blank">🗺️ 네이버지도</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot meal"></div>
+      <div class="card meal">
+        <div class="card-inner">
+          <div class="card-top">
+            <span class="card-icon">🐟</span>
+            <div class="card-title-wrap"><div class="card-time">11:30 · 점심</div><div class="card-name">노도고등어회</div></div>
+            <div class="card-rating">★ 4.9</div>
+          </div>
+          <div class="card-desc">2152개 리뷰 ★4.9. 제주 마지막 식사. 고등어회·삼합. 공항 근처.</div>
+          <div class="tag-row"><span class="tag tag-teal">공항 근처</span><span class="tag tag-yellow">마지막 제주 식사</span></div>
+          <div class="review-link-row">
+            <a class="review-link" href="https://map.naver.com/v5/search/%EB%85%B8%EB%8F%84%EA%B3%A0%EB%93%B1%EC%96%B4%ED%9A%8C%20%EC%A0%9C%EC%A3%BC" target="_blank">📸 리뷰·메뉴 보기</a>
+            <a class="review-link" href="https://www.google.com/maps/place/?q=place_id:ChIJA5KMsfn7DDURvL_5JHwKZUQ" target="_blank">🗺️ 구글지도</a>
+          </div>
+          <div class="alt-toggle">
+            <button class="alt-btn" onclick="toggleAlt(this)"><span>대안 보기</span><span class="arrow"> ▼</span></button>
+            <div class="alt-content"><div class="alt-name">🍗 공항닭배기 제주공항본점</div><div class="alt-desc">닭볶음탕. 아이 입맛에 맞는 메뉴.</div>
+              <a class="review-link" href="https://map.naver.com/v5/search/%EA%B3%B5%ED%95%AD%EB%8B%AD%EB%B0%B0%EA%B8%B0%20%EC%A0%9C%EC%A3%BC%EA%B3%B5%ED%95%AD" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot transport"></div>
+      <div class="flight-card" style="margin-bottom:0">
+        <div>
+          <div style="display:flex;align-items:center"><span class="flight-city">제주</span><span class="flight-arrow">✈️→</span><span class="flight-city">김포</span></div>
+          <div class="flight-time">13:00 공항 도착 → 14:30 출발</div>
+        </div>
+        <div class="flight-tag">귀환</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-card">
+  <div class="tips-header"><span style="font-size:24px">💡</span><h3>여행 꿀팁</h3></div>
+  <div class="tips-body">
+    <div class="tip-category">
+      <div class="tip-cat-title">🚗 카니발 운행</div>
+      <ul class="tip-list">
+        <li>7명 + 짐 → 캐리어 개수 미리 파악, 루프박스 고려</li>
+        <li>성산까지 편도 1.5시간, 차 안에서 음료·간식 준비</li>
+        <li>무문스테이 진입로 좁고 어두움 → 매일 20:00 전 복귀</li>
+        <li>주차는 대부분 무료 or 소액 (현금 소액 준비)</li>
+      </ul>
+    </div>
+    <div class="tip-category">
+      <div class="tip-cat-title">🌤️ 날씨 & 시기</div>
+      <ul class="tip-list">
+        <li>5월 말~6월 초: 수국 절정 시즌 → 카멜리아힐 필수</li>
+        <li>장마 직전이라 날씨 맑은 편이나 소나기 가능성 주의</li>
+        <li>사계해변·외돌개: 바람 강할 수 있어 얇은 겉옷 필수</li>
+        <li>비 오면 플랜B: 본태박물관 (숙소 5분, 안도 다다오 설계)</li>
+      </ul>
+    </div>
+    <div class="tip-category">
+      <div class="tip-cat-title">🐟 동복리 해녀촌 안내</div>
+      <ul class="tip-list">
+        <li>화요일 휴무 — 6/1(일요일)은 정상 영업</li>
+        <li>현금 결제 권장 (카드 안 되는 경우 있음)</li>
+        <li>전복죽·성게미역국은 재료 소진 시 마감, 오전 중 방문 유리</li>
+        <li>성산일출봉에서 북쪽으로 차로 약 30분</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+var maps = {};
+
+var DAY_DATA = {
+  day1: {
+    points: [
+      {lat:33.511,lng:126.493,label:'제주공항',icon:'✈️',color:'#0a7ea4'},
+      {lat:33.508,lng:126.480,label:'점심 · 양식당',icon:'🍝',color:'#f97316'},
+      {lat:33.3895,lng:126.2393,label:'한림공원',icon:'🌿',color:'#16a34a'},
+      {lat:33.2663,lng:126.3008,label:'무문스테이',icon:'🏠',color:'#7c3aed'},
+      {lat:33.2231,lng:126.2975,label:'사계해변',icon:'🌅',color:'#0a7ea4'},
+      {lat:33.2357,lng:126.3124,label:'저녁 · 순천미향',icon:'🥩',color:'#f97316'}
+    ]
+  },
+  day2: {
+    points: [
+      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#7c3aed'},
+      {lat:33.4524,lng:126.9247,label:'광치기해변',icon:'🏖️',color:'#16a34a'},
+      {lat:33.4581,lng:126.9425,label:'성산일출봉',icon:'🏔️',color:'#0a7ea4'},
+      {lat:33.5536,lng:126.7099,label:'점심 · 동복리 해녀촌',icon:'🌊',color:'#f97316'},
+      {lat:33.4242,lng:126.9311,label:'섭지코지',icon:'🌊',color:'#0a7ea4'},
+      {lat:33.3279,lng:126.8375,label:'표선해비치',icon:'🏖️',color:'#16a34a'},
+      {lat:33.2663,lng:126.3008,label:'무문스테이 · 바베큐',icon:'🥩',color:'#dc2626'}
+    ]
+  },
+  day3: {
+    points: [
+      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#7c3aed'},
+      {lat:33.2898,lng:126.3683,label:'카멜리아힐',icon:'🌸',color:'#be185d'},
+      {lat:33.264,lng:126.390,label:'점심 · 그때그집',icon:'🐷',color:'#f97316'},
+      {lat:33.238,lng:126.4255,label:'대포 주상절리',icon:'🪨',color:'#0a7ea4'},
+      {lat:33.2391,lng:126.5448,label:'외돌개',icon:'🌊',color:'#0a7ea4'},
+      {lat:33.246,lng:126.553,label:'천지연 폭포',icon:'💧',color:'#16a34a'},
+      {lat:33.2375,lng:126.5598,label:'새연교·새섬',icon:'🌉',color:'#7c3aed'},
+      {lat:33.2487,lng:126.5641,label:'올레시장 · 회 포장',icon:'🐟',color:'#0891b2'},
+      {lat:33.2663,lng:126.3008,label:'무문스테이 · 회 파티',icon:'🐟',color:'#dc2626'}
+    ]
+  },
+  day4: {
+    points: [
+      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#7c3aed'},
+      {lat:33.3059,lng:126.2894,label:'오설록 티뮤지엄',icon:'🍵',color:'#16a34a'},
+      {lat:33.508,lng:126.480,label:'점심 · 노도고등어회',icon:'🐟',color:'#f97316'},
+      {lat:33.511,lng:126.493,label:'제주공항',icon:'✈️',color:'#0a7ea4'}
+    ]
+  }
+};
+
+function createNumberedIcon(num, color) {
+  return L.divIcon({
+    className: '',
+    html: '<div style="width:26px;height:26px;border-radius:50%;background:'+color+';color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)">'+(num+1)+'</div>',
+    iconSize:[26,26],
+    iconAnchor:[13,13]
+  });
+}
+
+function buildLegend(dayId, points) {
+  var el = document.getElementById('legend-'+dayId);
+  if(!el) return;
+  el.innerHTML = '';
+  points.forEach(function(p,i){
+    var item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = '<div class="legend-dot" style="background:'+p.color+'">'+(i+1)+'</div><span>'+p.label+'</span>';
+    el.appendChild(item);
+  });
+}
+
+function initMap(dayId) {
+  if(maps[dayId]) { maps[dayId].invalidateSize(); return; }
+  var data = DAY_DATA[dayId];
+  if(!data) return;
+  var pts = data.points;
+  var lats = pts.map(function(p){return p.lat});
+  var lngs = pts.map(function(p){return p.lng});
+  var cLat = (Math.min.apply(null,lats)+Math.max.apply(null,lats))/2;
+  var cLng = (Math.min.apply(null,lngs)+Math.max.apply(null,lngs))/2;
+
+  var map = L.map('map-'+dayId, {zoomControl:true, scrollWheelZoom:false}).setView([cLat,cLng],10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'© <a href="https://www.openstreetmap.org/copyright">OSM</a>',
+    maxZoom:18
+  }).addTo(map);
+
+  var latlngs = pts.map(function(p){return[p.lat,p.lng]});
+  L.polyline(latlngs,{color:'#0a7ea4',weight:3,opacity:.7,dashArray:'8,5'}).addTo(map);
+
+  pts.forEach(function(p,i){
+    L.marker([p.lat,p.lng],{icon:createNumberedIcon(i,p.color)})
+      .addTo(map)
+      .bindPopup('<b>'+p.icon+' '+p.label+'</b>');
+  });
+
+  var bounds = L.latLngBounds(latlngs);
+  map.fitBounds(bounds, {padding:[24,24]});
+  maps[dayId] = map;
+  buildLegend(dayId, pts);
+}
+
+function showDay(dayId, btn) {
+  document.querySelectorAll('.day-section').forEach(function(s){s.classList.remove('active')});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
+  document.getElementById(dayId).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(function(){ initMap(dayId); }, 100);
+}
+
+function toggleAlt(btn) {
+  var content = btn.nextElementSibling;
+  var isOpen = content.classList.contains('visible');
+  content.classList.toggle('visible',!isOpen);
+  btn.classList.toggle('open',!isOpen);
+  btn.querySelector('span:first-child').textContent = isOpen ? '대안 보기' : '닫기';
+}
+
+window.addEventListener('scroll',function(){
+  document.getElementById('backToTop').classList.toggle('visible',window.scrollY>300);
+});
+
+document.querySelectorAll('.timeline-item').forEach(function(item,i){
+  item.style.animationDelay=(i*.05)+'s';
+});
+
+// Day1 지도 초기화
+setTimeout(function(){ initMap('day1'); }, 200);
+</script>
+</body>
+</html>
