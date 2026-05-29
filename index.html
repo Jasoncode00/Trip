@@ -8,32 +8,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --teal:#0a7ea4;--teal-l:#e0f4fb;--orange:#f97316;--orange-l:#fff3e8;
-  --green:#16a34a;--green-l:#e8f5ee;--purple:#7c3aed;--purple-l:#f0ebff;
-  --red:#dc2626;--red-l:#fff0f0;--yellow:#ca8a04;--yellow-l:#fffbe6;
-  --pink:#be185d;--pink-l:#fce7f3;
-  --bg:#f0f7fa;--card:#fff;--text:#1a2e3b;--muted:#6b8a9a;--border:#d1e8f0;
-  --shadow:0 2px 16px rgba(10,126,164,.08);--r:16px;
+  --teal:#1f5d4a;--teal-l:#e8efe9;--orange:#c8553d;--orange-l:#fbe9e3;
+  --green:#3d6e4d;--green-l:#e8eee9;--purple:#5e4a6e;--purple-l:#ebe7ee;
+  --red:#a8453a;--red-l:#f4e7e4;--yellow:#b58a3a;--yellow-l:#f5edd9;
+  --pink:#9c5a70;--pink-l:#f1e1e6;
+  --bg:#f5f3ee;--card:#fff;--text:#1a1a1a;--muted:#7a7670;--border:#e3dfd6;
+  --shadow:0 2px 16px rgba(20,20,18,.06);--r:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
 
 /* HERO */
-.hero{background:linear-gradient(160deg,#0a3d5c 0%,#0a7ea4 45%,#17a1c8 100%);padding:48px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero{background:linear-gradient(160deg,#0f2820 0%,#1f5d4a 45%,#4a8568 100%);padding:48px 20px 40px;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;bottom:-1px;left:0;right:0;height:40px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%)}
 .hero-emoji{font-size:52px;display:block;margin-bottom:10px;animation:float 3s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .hero h1{font-size:26px;font-weight:900;color:#fff;line-height:1.3}
-.hero h1 span{color:#7fe3ff}
+.hero h1 span{color:#d5b56a}
 .hero-meta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.hero-badge{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:12px;color:#e0f7ff;font-weight:500}
+.hero-badge{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:12px;color:#efe5cf;font-weight:500}
 
 /* NOTICE */
-.notice-banner{margin:16px 16px 0;background:#fff8e6;border:1.5px solid #f59e0b;border-radius:var(--r);padding:14px 16px}
-.notice-banner h3{font-size:13px;font-weight:700;color:#92400e;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.notice-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:12px;color:#78350f;border-top:1px solid #fde68a}
+.notice-banner{margin:16px 16px 0;background:#f7eed7;border:1.5px solid #b58a3a;border-radius:var(--r);padding:14px 16px}
+.notice-banner h3{font-size:13px;font-weight:700;color:#6e3f1a;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.notice-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:12px;color:#5a3214;border-top:1px solid #e8d8a5}
 .notice-item:first-of-type{border-top:none}
-.notice-dot{width:6px;height:6px;border-radius:50%;background:#f59e0b;flex-shrink:0;margin-top:4px}
+.notice-dot{width:6px;height:6px;border-radius:50%;background:#b58a3a;flex-shrink:0;margin-top:4px}
 
 /* INFO */
 .info-card{margin:16px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
@@ -44,10 +44,13 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .info-item-value{font-size:12px;font-weight:700;color:var(--text);line-height:1.4}
 
 /* TABS */
-.tab-nav{position:sticky;top:0;z-index:100;background:rgba(240,247,250,.95);backdrop-filter:blur(12px);padding:12px 16px 8px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tab-nav{position:sticky;top:0;z-index:100;background:rgba(245,243,238,.95);backdrop-filter:blur(12px);padding:12px 16px 8px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tab-nav::-webkit-scrollbar{display:none}
-.tab-btn{flex-shrink:0;padding:9px 18px;border-radius:30px;border:2px solid transparent;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;background:var(--card);color:var(--muted);box-shadow:0 1px 6px rgba(0,0,0,.08)}
-.tab-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 4px 14px rgba(10,126,164,.35)}
+.tab-btn{flex-shrink:0;padding:9px 14px;border-radius:14px;border:2px solid transparent;font-family:inherit;cursor:pointer;transition:all .2s;background:var(--card);color:var(--muted);box-shadow:0 1px 6px rgba(0,0,0,.06);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:66px;line-height:1.2}
+.tab-btn .tab-num{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.tab-btn .tab-date{font-size:10.5px;font-weight:600;opacity:.62}
+.tab-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 4px 14px rgba(31,93,74,.22)}
+.tab-btn.active .tab-date{opacity:.9}
 
 /* DAY SECTION */
 .day-section{display:none;padding:0 16px 32px}
@@ -66,7 +69,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 
 /* TIMELINE */
 .timeline{position:relative}
-.timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),#c8e8f4)}
+.timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),#cfdfd6)}
 .timeline-item{position:relative;padding-left:52px;margin-bottom:12px;animation:slideIn .3s ease both}
 @keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .timeline-dot{position:absolute;left:14px;top:16px;width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--teal);z-index:1;box-shadow:0 0 0 3px var(--bg)}
@@ -78,10 +81,10 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 
 /* CARDS */
 .card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1.5px solid transparent;margin-bottom:0}
-.card.sightseeing{border-color:#d1eaf8}
-.card.meal{border-color:#fde4cc}
+.card.sightseeing{border-color:#dde6df}
+.card.meal{border-color:#f0dccc}
 .card.snack{border-color:var(--pink-l)}
-.card.stay{border-color:#e4d9ff}
+.card.stay{border-color:#d8cce2}
 .card.transport{border-color:var(--border)}
 .card-inner{padding:14px}
 .card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
@@ -100,7 +103,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .tag-pink{background:var(--pink-l);color:var(--pink)}
 .tag-yellow{background:var(--yellow-l);color:var(--yellow)}
 .tag-red{background:var(--red-l);color:var(--red)}
-.card-tip{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:11.5px;color:#4a6a7a;line-height:1.6;margin-top:6px}
+.card-tip{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:11.5px;color:#5a5750;line-height:1.6;margin-top:6px}
 .card-tip::before{content:'💡 '}
 
 /* ALT TOGGLE */
@@ -108,13 +111,13 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .alt-btn{background:none;border:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--teal);cursor:pointer;display:flex;align-items:center;gap:4px;padding:0}
 .alt-btn .arrow{transition:transform .2s;display:inline-block}
 .alt-btn.open .arrow{transform:rotate(180deg)}
-.alt-content{display:none;background:#f7fbfd;border-radius:8px;padding:10px;margin-top:8px}
+.alt-content{display:none;background:#f3f0e8;border-radius:8px;padding:10px;margin-top:8px}
 .alt-content.visible{display:block}
 .alt-content .alt-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
 .alt-content .alt-desc{font-size:11.5px;color:var(--muted);line-height:1.5}
 
 /* SNACK */
-.snack-section{background:linear-gradient(135deg,#fff0f9 0%,#fff5fb 100%);border:1.5px solid #f9a8d4;border-radius:14px;padding:14px;margin-bottom:12px}
+.snack-section{background:linear-gradient(135deg,#f7e8ec 0%,#f9efe9 100%);border:1.5px solid #c89aae;border-radius:14px;padding:14px;margin-bottom:12px}
 .snack-section h4{font-size:13px;font-weight:800;color:var(--pink);margin-bottom:10px;display:flex;align-items:center;gap:6px}
 .snack-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--pink-l)}
 .snack-item:first-of-type{border-top:none}
@@ -125,28 +128,28 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 
 /* EVENTS */
 .event-card{border-radius:14px;padding:16px;margin-bottom:12px}
-.event-bbq{background:linear-gradient(135deg,#fff1f1 0%,#fff8f4 100%);border:2px solid #fca5a5}
-.event-hoe{background:linear-gradient(135deg,#f0fbff 0%,#f5fffd 100%);border:2px solid #67e8f9}
+.event-bbq{background:linear-gradient(135deg,#faeae5 0%,#fdf3ed 100%);border:2px solid #c89c8e}
+.event-hoe{background:linear-gradient(135deg,#eef2ed 0%,#f3f5f0 100%);border:2px solid #8aa896}
 .event-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .event-emoji{font-size:32px}
 .event-title{font-size:17px;font-weight:900;color:var(--text)}
 .event-subtitle{font-size:12px;color:var(--muted);margin-top:1px}
 .event-menu{display:flex;flex-wrap:wrap;gap:6px}
 .menu-chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600}
-.chip-red{background:#fee2e2;color:#b91c1c}
-.chip-blue{background:#dbeafe;color:#1d4ed8}
+.chip-red{background:#f4dad2;color:#a8453a}
+.chip-blue{background:#e3eae3;color:#3d6e4d}
 
 /* FLIGHT */
-.flight-card{background:linear-gradient(135deg,#0a3d5c 0%,#0a7ea4 100%);border-radius:14px;padding:16px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.flight-card{background:linear-gradient(135deg,#0f2820 0%,#1f5d4a 100%);border-radius:14px;padding:16px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .flight-city{font-size:18px;font-weight:900}
-.flight-arrow{font-size:16px;color:#7fe3ff;margin:0 6px}
-.flight-time{font-size:13px;color:#b3e4f5;margin-top:2px}
+.flight-arrow{font-size:16px;color:#d5b56a;margin:0 6px}
+.flight-time{font-size:13px;color:#cce0d4;margin-top:2px}
 .flight-tag{background:rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600}
 
 /* ACCOM */
-.accom-card{background:linear-gradient(135deg,#f5f0ff 0%,#fdf8ff 100%);border:1.5px solid #c4b5fd;border-radius:14px;padding:14px;margin-bottom:12px}
+.accom-card{background:linear-gradient(135deg,#efe9f0 0%,#f7f0f5 100%);border:1.5px solid #b09cb8;border-radius:14px;padding:14px;margin-bottom:12px}
 .accom-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.accom-detail{font-size:12px;color:#6b21a8;line-height:1.6}
+.accom-detail{font-size:12px;color:#5e4a6e;line-height:1.6}
 
 /* SECTION LABEL */
 .section-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 0 8px;display:flex;align-items:center;gap:6px}
@@ -156,29 +159,55 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .new-badge{display:inline-block;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:5px;vertical-align:middle}
 
 /* HOE SHOP */
-.hoe-shop{background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #a5f3fc;margin-top:10px}
+.hoe-shop{background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #cfdfd6;margin-top:10px}
 .hoe-shop-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px}
 
 /* TIPS */
 .tips-card{margin:0 16px 32px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
-.tips-header{background:linear-gradient(135deg,#0a3d5c,#0a7ea4);padding:14px 16px;display:flex;align-items:center;gap:10px}
+.tips-header{background:linear-gradient(135deg,#0f2820,#1f5d4a);padding:14px 16px;display:flex;align-items:center;gap:10px}
 .tips-header h3{font-size:15px;font-weight:800;color:#fff}
 .tips-body{padding:14px 16px}
 .tip-category{margin-bottom:14px}
 .tip-cat-title{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;display:flex;align-items:center;gap:5px}
 .tip-list{list-style:none}
-.tip-list li{font-size:12.5px;color:#374151;line-height:1.7;padding-left:14px;position:relative}
+.tip-list li{font-size:12.5px;color:#2a2826;line-height:1.7;padding-left:14px;position:relative}
 .tip-list li::before{content:'•';position:absolute;left:0;color:var(--teal);font-weight:900}
 
 /* BACK TO TOP */
-.back-to-top{position:fixed;bottom:20px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 4px 16px rgba(10,126,164,.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;z-index:200}
+.back-to-top{position:fixed;bottom:20px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 4px 16px rgba(31,93,74,.28);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;z-index:200}
 .back-to-top.visible{opacity:1}
-.review-link{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:6px 12px;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:20px;font-size:11.5px;font-weight:700;color:#0369a1;text-decoration:none;transition:all .2s}
-.review-link:hover{background:#e0f2fe;border-color:#7dd3fc}
+.review-link{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:6px 12px;background:#ebefea;border:1.5px solid #a8c8b5;border-radius:20px;font-size:11.5px;font-weight:700;color:#2a4e3a;text-decoration:none;transition:all .2s}
+.review-link:hover{background:#dde6df;border-color:#7d9a86}
 .review-link-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 
+/* COMMON TAB & SECTION */
+.tab-btn.common-tab{background:#f0e8d6;color:#5e4a6e;border-color:transparent}
+.tab-btn.common-tab.active{background:#5e4a6e;color:#fff;border-color:#5e4a6e;box-shadow:0 4px 14px rgba(94,74,110,.25)}
+.tab-btn.common-tab.active .tab-date{opacity:.9}
+.tab-divider{width:1px;height:30px;background:var(--border);align-self:center;flex-shrink:0;margin:0 4px}
+/* When notice/info/tips live INSIDE a day-section, reset their margins */
+.day-section .notice-banner{margin:0 0 14px}
+.day-section .info-card{margin:0 0 14px;border:1px solid var(--border)}
+.day-section .tips-card{margin:0}
+#common .day-header .day-badge{font-size:18px;padding:6px 12px}
+
+/* EVENT ALT */
+.event-alt{margin-top:14px;padding-top:12px;border-top:1.5px dashed rgba(0,0,0,.12)}
+.event-alt .alt-btn{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:5px;cursor:pointer;background:none;border:none;font-family:inherit;padding:0;width:100%;justify-content:space-between}
+.event-alt .alt-btn .arrow{transition:transform .2s;display:inline-block}
+.event-alt .alt-btn.open .arrow{transform:rotate(180deg)}
+.event-alt .alt-content{display:none;margin-top:10px;padding:12px;border-radius:10px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08)}
+.event-alt .alt-content.visible{display:block}
+.event-alt .alt-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px}
+.event-alt .alt-name .rate{font-size:11.5px;font-weight:700;color:var(--yellow);margin-left:5px}
+.event-alt .alt-desc{font-size:12px;color:#374151;line-height:1.6;margin-bottom:6px}
+.event-bbq .event-alt{border-top-color:#d4a899}
+.event-bbq .event-alt .alt-btn{color:#5a2a22}
+.event-hoe .event-alt{border-top-color:#8aa896}
+.event-hoe .event-alt .alt-btn{color:#2d4e3a}
+
 @media(min-width:480px){.hero h1{font-size:30px}.info-grid{grid-template-columns:1fr 1fr 1fr}}
-@media(min-width:640px){.day-section,.notice-banner,.info-card,.tips-card{max-width:600px;margin-left:auto;margin-right:auto}.tab-nav{justify-content:center}}
+@media(min-width:640px){.day-section,.tips-card{max-width:600px;margin-left:auto;margin-right:auto}.common-section .notice-banner,.common-section .info-card,.common-section .tips-card{max-width:600px;margin-left:auto;margin-right:auto}.common-header{max-width:600px;margin-left:auto;margin-right:auto}.tab-nav{justify-content:center}}
 </style>
 </head>
 <body>
@@ -194,40 +223,83 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
   </div>
 </div>
 
-<div class="notice-banner">
-  <h3>⚠️ 꼭 확인할 사항</h3>
-  <div class="notice-item"><div class="notice-dot"></div><div><strong>올래국수 (5/31 점심)</strong> — 라스트오더 <strong>14:50</strong>, 공항 도착 후 바로 이동 권장. 주말 웨이팅 있음</div></div>
-  <div class="notice-item"><div class="notice-dot"></div><div><strong>순천미향 산방산본점 (5/31 저녁)</strong> — 목요일 휴무, 라스트오더 19:00, 18시 전 입장 권장. 네이버 예약 권장</div></div>
-  <div class="notice-item"><div class="notice-dot"></div><div><strong>동복리 해녀촌 (6/1 점심)</strong> — 매월 둘째·넷째 화요일 휴무, 9:00 오픈 · 064-783-5438</div></div>
-  <div class="notice-item"><div class="notice-dot"></div><div><strong>갈치왕 중문점 (6/2 점심)</strong> — 브레이크타임 15:00~17:00, 오픈 10:30. 웨이팅 있을 수 있음</div></div>
-  <div class="notice-item"><div class="notice-dot"></div><div><strong>카멜리아힐 (6/2)</strong> — 클룩 사전 구매 시 할인</div></div>
-  <div class="notice-item"><div class="notice-dot"></div><div><strong>바다수산 (6/2 회 포장)</strong> — 방문 전 전화 확인 · 010-2350-0477</div></div>
-  <div class="notice-item"><div class="notice-dot"></div><div><strong>숙소 진입로</strong> — 밤에 좁고 어두움, 매일 <strong>20:00 전 귀가</strong> 권장</div></div>
-</div>
-
-<div class="info-card">
-  <h3>여행 정보</h3>
-  <div class="info-grid">
-    <div class="info-item"><div class="info-item-label">여행 인원</div><div class="info-item-value">7명 (3세대)</div></div>
-    <div class="info-item"><div class="info-item-label">숙소</div><div class="info-item-value">무문스테이 독채</div></div>
-    <div class="info-item"><div class="info-item-label">출발 항공</div><div class="info-item-value">김포→제주 11:00</div></div>
-    <div class="info-item"><div class="info-item-label">귀환 항공</div><div class="info-item-value">제주→김포 14:30</div></div>
-    <div class="info-item"><div class="info-item-label">이동 수단</div><div class="info-item-value">카니발 7인승</div></div>
-    <div class="info-item"><div class="info-item-label">공항→숙소</div><div class="info-item-value">약 40분 소요</div></div>
-  </div>
-</div>
-
 <div class="tab-nav" id="tabNav">
-  <button class="tab-btn active" onclick="showDay('day1',this)">✈️ 5/31</button>
-  <button class="tab-btn" onclick="showDay('day2',this)">🌅 6/1</button>
-  <button class="tab-btn" onclick="showDay('day3',this)">🌸 6/2</button>
-  <button class="tab-btn" onclick="showDay('day4',this)">🛫 6/3</button>
+  <button class="tab-btn common-tab" onclick="showDay('common',this)"><div class="tab-num">📌 안내</div><div class="tab-date">공통 정보</div></button>
+  <span class="tab-divider"></span>
+  <button class="tab-btn active" onclick="showDay('day1',this)"><div class="tab-num">1일차</div><div class="tab-date">5.31 일</div></button>
+  <button class="tab-btn" onclick="showDay('day2',this)"><div class="tab-num">2일차</div><div class="tab-date">6.01 월</div></button>
+  <button class="tab-btn" onclick="showDay('day3',this)"><div class="tab-num">3일차</div><div class="tab-date">6.02 화</div></button>
+  <button class="tab-btn" onclick="showDay('day4',this)"><div class="tab-num">4일차</div><div class="tab-date">6.03 수</div></button>
+</div>
+
+<!-- ===== 공통 안내 ===== -->
+<div class="day-section" id="common">
+  <div class="day-header">
+    <div class="day-badge" style="background:#5e4a6e">📌</div>
+    <div><div class="day-title">여행 공통 안내</div><div class="day-theme">확인사항 · 여행정보 · 꿀팁</div></div>
+  </div>
+
+  <div class="notice-banner">
+    <h3>⚠️ 꼭 확인할 사항</h3>
+    <div class="notice-item"><div class="notice-dot"></div><div><strong>올래국수 (5/31 점심)</strong> — 라스트오더 <strong>14:50</strong>, 공항 도착 후 바로 이동 권장. 주말 웨이팅 있음</div></div>
+    <div class="notice-item"><div class="notice-dot"></div><div><strong>순천미향 산방산본점 (5/31 저녁)</strong> — 목요일 휴무, 라스트오더 19:00, 18시 전 입장 권장. 네이버 예약 권장</div></div>
+    <div class="notice-item"><div class="notice-dot"></div><div><strong>동복리 해녀촌 (6/1 점심)</strong> — 매월 둘째·넷째 화요일 휴무, 9:00 오픈 · 064-783-5438</div></div>
+    <div class="notice-item"><div class="notice-dot"></div><div><strong>갈치왕 중문점 (6/2 점심)</strong> — 브레이크타임 15:00~17:00, 오픈 10:30. 웨이팅 있을 수 있음</div></div>
+    <div class="notice-item"><div class="notice-dot"></div><div><strong>카멜리아힐 (6/2)</strong> — 클룩 사전 구매 시 할인</div></div>
+    <div class="notice-item"><div class="notice-dot"></div><div><strong>바다수산 (6/2 회 포장)</strong> — 방문 전 전화 확인 · 010-2350-0477</div></div>
+    <div class="notice-item"><div class="notice-dot"></div><div><strong>숙소 진입로</strong> — 밤에 좁고 어두움, 매일 <strong>20:00 전 귀가</strong> 권장</div></div>
+  </div>
+
+  <div class="info-card">
+    <h3>여행 정보</h3>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-item-label">여행 인원</div><div class="info-item-value">7명 (3세대)</div></div>
+      <div class="info-item"><div class="info-item-label">숙소</div><div class="info-item-value">무문스테이 독채</div></div>
+      <div class="info-item"><div class="info-item-label">출발 항공</div><div class="info-item-value">김포→제주 11:00</div></div>
+      <div class="info-item"><div class="info-item-label">귀환 항공</div><div class="info-item-value">제주→김포 14:30</div></div>
+      <div class="info-item"><div class="info-item-label">이동 수단</div><div class="info-item-value">카니발 7인승</div></div>
+      <div class="info-item"><div class="info-item-label">공항→숙소</div><div class="info-item-value">약 40분 소요</div></div>
+    </div>
+  </div>
+
+  <div class="tips-card">
+    <div class="tips-header"><span style="font-size:24px">💡</span><h3>여행 꿀팁</h3></div>
+    <div class="tips-body">
+      <div class="tip-category">
+        <div class="tip-cat-title">🚗 카니발 운행</div>
+        <ul class="tip-list">
+          <li>7명 + 짐 → 캐리어 개수 미리 파악, 루프박스 고려</li>
+          <li>성산까지 편도 1.5시간, 차 안에서 음료·간식 준비</li>
+          <li>무문스테이 진입로 좁고 어두움 → 매일 20:00 전 복귀</li>
+          <li>주차는 대부분 무료 or 소액 (현금 소액 준비)</li>
+        </ul>
+      </div>
+      <div class="tip-category">
+        <div class="tip-cat-title">🌤️ 날씨 & 시기</div>
+        <ul class="tip-list">
+          <li>5월 말~6월 초: 수국 절정 시즌 → 카멜리아힐 필수</li>
+          <li>장마 직전이라 날씨 맑은 편이나 소나기 가능성 주의</li>
+          <li>사계해변·외돌개: 바람 강할 수 있어 얇은 겉옷 필수</li>
+          <li>비 오면 플랜B: 본태박물관 (숙소 5분, 안도 다다오 설계)</li>
+        </ul>
+      </div>
+      <div class="tip-category">
+        <div class="tip-cat-title">🐟 동복리 해녀촌 안내</div>
+        <ul class="tip-list">
+          <li>화요일 휴무 — 6/1(일요일)은 정상 영업</li>
+          <li>현금 결제 권장 (카드 안 되는 경우 있음)</li>
+          <li>전복죽·성게미역국은 재료 소진 시 마감, 오전 중 방문 유리</li>
+          <li>성산일출봉에서 북쪽으로 차로 약 30분</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ===== DAY 1 ===== -->
 <div class="day-section active" id="day1">
   <div class="day-header">
-    <div class="day-badge">DAY 1</div>
+    <div class="day-badge">1일차</div>
     <div><div class="day-title">5월 31일 일요일</div><div class="day-theme">✈️ 도착 → 서쪽 해안 드라이브</div></div>
   </div>
 
@@ -294,7 +366,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
     <div class="timeline-item">
       <div class="timeline-dot stay"></div>
       <div class="accom-card">
-        <div class="accom-title">🏠 무문스테이 체크인 <span style="font-size:12px;color:#7c3aed;font-weight:600">17:00</span></div>
+        <div class="accom-title">🏠 무문스테이 체크인 <span style="font-size:12px;color:#5e4a6e;font-weight:600">17:00</span></div>
         <div class="accom-detail">서귀포시 안덕면 덕수리 2772-9 · 독채 · 7인 OK<br>공항에서 약 40분 (평화로)</div>
       </div>
     </div>
@@ -305,7 +377,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
         <div class="card-inner">
           <div class="card-top">
             <span class="card-icon">🌅</span>
-            <div class="card-title-wrap"><div class="card-time">18:00 · 일몰 핫플</div><div class="card-name">사계해변 <span class="new-badge">NEW</span></div></div>
+            <div class="card-title-wrap"><div class="card-time">18:00 · 일몰 핫플</div><div class="card-name">사계해변 <span class="new-badge">신규</span></div></div>
           </div>
           <div class="card-desc">산방산·형제섬 배경 일몰 성지. 숙소에서 10분. 5월 말 일몰 약 19:20~19:40.</div>
           <div class="tag-row"><span class="tag tag-orange">일몰 명소</span><span class="tag tag-teal">숙소 10분</span><span class="tag tag-green">무료</span></div>
@@ -354,7 +426,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 <!-- ===== DAY 2 ===== -->
 <div class="day-section" id="day2">
   <div class="day-header">
-    <div class="day-badge">DAY 2</div>
+    <div class="day-badge">2일차</div>
     <div><div class="day-title">6월 1일 월요일</div><div class="day-theme">🌅 동쪽 일주 + 🥩 바베큐 파티</div></div>
   </div>
 
@@ -391,7 +463,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
         <div class="card-inner">
           <div class="card-top">
             <span class="card-icon">🏖️</span>
-            <div class="card-title-wrap"><div class="card-time">10:00 · 관광</div><div class="card-name">광치기해변 <span class="new-badge">NEW</span></div></div>
+            <div class="card-title-wrap"><div class="card-time">10:00 · 관광</div><div class="card-name">광치기해변 <span class="new-badge">신규</span></div></div>
             <div class="card-rating">★ 4.6</div>
           </div>
           <div class="card-desc">성산일출봉 배경 드라마 촬영지. 올레 1코스 시작점. 약 30분 산책.</div>
@@ -502,7 +574,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
         <div class="card-inner">
           <div class="card-top">
             <span class="card-icon">🏖️</span>
-            <div class="card-title-wrap"><div class="card-time">16:00 · 관광</div><div class="card-name">표선해비치해변 <span class="new-badge">NEW</span></div></div>
+            <div class="card-title-wrap"><div class="card-time">16:00 · 관광</div><div class="card-name">표선해비치해변 <span class="new-badge">신규</span></div></div>
           </div>
           <div class="card-desc">에메랄드 원형 백사장. 수심 얕고 파도 잔잔해 아이 물놀이 최적.</div>
           <div class="tag-row"><span class="tag tag-teal">원형 백사장</span><span class="tag tag-green">아이 물놀이</span><span class="tag tag-yellow">무료</span></div>
@@ -535,7 +607,24 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
       <div class="event-card event-bbq">
         <div class="event-header"><span class="event-emoji">🥩</span><div><div class="event-title">바베큐 파티</div><div class="event-subtitle">19:30 · 숙소 야외</div></div></div>
         <div class="event-menu"><span class="menu-chip chip-red">삼겹살</span><span class="menu-chip chip-red">목살</span><span class="menu-chip chip-red">소시지</span><span class="menu-chip chip-red">채소구이</span></div>
-        <div style="font-size:12px;color:#7f1d1d;margin-top:10px;line-height:1.6">고기 집중. 회는 내일 저녁으로 분리.</div>
+        <div style="font-size:12px;color:#5a2a22;margin-top:10px;line-height:1.6">고기 집중. 회는 내일 저녁으로 분리.</div>
+        <div class="event-alt">
+          <button class="alt-btn" onclick="toggleAlt(this)"><span>🍴 숙소 대신 식당에서 먹기 (흑돼지)</span><span class="arrow">▼</span></button>
+          <div class="alt-content">
+            <div class="alt-name">🐷 흑돈가 중문점 <span class="rate">★ 4.4</span></div>
+            <div class="alt-desc">제주 흑돼지 전문점. 오겹살·목살·근고기. 단체석 가능. 표선해비치에서 약 1시간, 무문스테이까지 차로 25분. 마트 장보기 생략 가능.</div>
+            <div class="review-link-row" style="margin-top:6px">
+              <a class="review-link" href="https://search.naver.com/search.naver?where=blog&query=%ED%9D%91%EB%8F%88%EA%B0%80+%EC%A4%91%EB%AC%B8%EC%A0%90+%EC%A0%9C%EC%A3%BC" target="_blank">📸 네이버 블로그 리뷰</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%ED%9D%91%EB%8F%88%EA%B0%80%20%EC%A4%91%EB%AC%B8" target="_blank">🗺️ 네이버지도</a>
+            </div>
+            <div class="alt-name" style="margin-top:14px">🐷 숨은쟁이 흑돼지 (안덕) <span class="rate">★ 4.5</span></div>
+            <div class="alt-desc">무문스테이에서 차로 약 7분. 숙소 가까운 흑돼지 맛집. 단체 환영. 흑돼지 오겹살·근고기 + 멜젓.</div>
+            <div class="review-link-row" style="margin-top:6px">
+              <a class="review-link" href="https://search.naver.com/search.naver?where=blog&query=%EC%88%A8%EC%9D%80%EC%9F%81%EC%9D%B4+%ED%9D%91%EB%8F%BC%EC%A7%80+%EC%95%88%EB%8D%95" target="_blank">📸 네이버 블로그 리뷰</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%EC%88%A8%EC%9D%80%EC%9F%81%EC%9D%B4%20%ED%9D%91%EB%8F%BC%EC%A7%80%20%EC%95%88%EB%8D%95" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -545,7 +634,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 <!-- ===== DAY 3 ===== -->
 <div class="day-section" id="day3">
   <div class="day-header">
-    <div class="day-badge">DAY 3</div>
+    <div class="day-badge">3일차</div>
     <div><div class="day-title">6월 2일 화요일</div><div class="day-theme">🌸 중문·서귀포 권역 + 🐟 회 파티</div></div>
   </div>
 
@@ -659,7 +748,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
         <div class="card-inner">
           <div class="card-top">
             <span class="card-icon">🌊</span>
-            <div class="card-title-wrap"><div class="card-time">15:00 · 관광</div><div class="card-name">외돌개 <span class="new-badge">NEW</span></div></div>
+            <div class="card-title-wrap"><div class="card-time">15:00 · 관광</div><div class="card-name">외돌개 <span class="new-badge">신규</span></div></div>
             <div class="card-rating">★ 4.4</div>
           </div>
           <div class="card-desc">서귀포 기암절벽. 올레 7코스. 한라산·형제섬 전망. 30~40분 산책.</div>
@@ -689,7 +778,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
         <div class="card-inner">
           <div class="card-top">
             <span class="card-icon">🌉</span>
-            <div class="card-title-wrap"><div class="card-time">17:30 · 야경 핫플</div><div class="card-name">새연교·새섬 <span class="new-badge">NEW</span></div></div>
+            <div class="card-title-wrap"><div class="card-time">17:30 · 야경 핫플</div><div class="card-name">새연교·새섬 <span class="new-badge">신규</span></div></div>
             <div class="card-rating">★ 4.4</div>
           </div>
           <div class="card-desc">서귀포 랜드마크 아치 다리. 야간 조명 운영 22시까지. 40분 섬 산책.</div>
@@ -732,7 +821,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 
     <div class="timeline-item">
       <div class="timeline-dot"></div>
-      <div class="card" style="border-color:#a5f3fc;margin-bottom:0">
+      <div class="card" style="border-color:#cfdfd6;margin-bottom:0">
         <div class="card-inner">
           <div class="card-top">
             <span class="card-icon">🐟</span>
@@ -751,7 +840,24 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
       <div class="event-card event-hoe">
         <div class="event-header"><span class="event-emoji">🐟</span><div><div class="event-title">회 파티</div><div class="event-subtitle">20:30 · 숙소</div></div></div>
         <div class="event-menu"><span class="menu-chip chip-blue">고등어회</span><span class="menu-chip chip-blue">방어회</span><span class="menu-chip chip-blue">오징어</span><span class="menu-chip chip-blue">갯가재</span></div>
-        <div style="font-size:12px;color:#164e63;margin-top:10px;line-height:1.6">올레시장 포장 픽업 후 숙소에서 여유롭게.</div>
+        <div style="font-size:12px;color:#2d4e3a;margin-top:10px;line-height:1.6">올레시장 포장 픽업 후 숙소에서 여유롭게.</div>
+        <div class="event-alt">
+          <button class="alt-btn" onclick="toggleAlt(this)"><span>🍴 숙소 대신 식당에서 먹기 (횟집)</span><span class="arrow">▼</span></button>
+          <div class="alt-content">
+            <div class="alt-name">🐟 항구식당 서귀포본점 <span class="rate">★ 4.3</span></div>
+            <div class="alt-desc">서귀포항 자연산 회·해물탕 전문점. 단체석 OK. 올레시장에서 차로 5분. 회·매운탕 세트 메뉴 다양.</div>
+            <div class="review-link-row" style="margin-top:6px">
+              <a class="review-link" href="https://search.naver.com/search.naver?where=blog&query=%ED%95%AD%EA%B5%AC%EC%8B%9D%EB%8B%B9+%EC%84%9C%EA%B7%80%ED%8F%AC" target="_blank">📸 네이버 블로그 리뷰</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%ED%95%AD%EA%B5%AC%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EA%B7%80%ED%8F%AC" target="_blank">🗺️ 네이버지도</a>
+            </div>
+            <div class="alt-name" style="margin-top:14px">🐟 명품도민횟집 서귀포본점 <span class="rate">★ 4.5</span></div>
+            <div class="alt-desc">서귀포 자연산 모듬회 유명. 7인 단체 가능. 신선한 광어·우럭·도미 모듬. 올레시장 옆.</div>
+            <div class="review-link-row" style="margin-top:6px">
+              <a class="review-link" href="https://search.naver.com/search.naver?where=blog&query=%EB%AA%85%ED%92%88%EB%8F%84%EB%AF%BC%ED%9A%9F%EC%A7%91+%EC%84%9C%EA%B7%80%ED%8F%AC" target="_blank">📸 네이버 블로그 리뷰</a>
+              <a class="review-link" href="https://map.naver.com/v5/search/%EB%AA%85%ED%92%88%EB%8F%84%EB%AF%BC%ED%9A%9F%EC%A7%91%20%EC%84%9C%EA%B7%80%ED%8F%AC" target="_blank">🗺️ 네이버지도</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -761,7 +867,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 <!-- ===== DAY 4 ===== -->
 <div class="day-section" id="day4">
   <div class="day-header">
-    <div class="day-badge">DAY 4</div>
+    <div class="day-badge">4일차</div>
     <div><div class="day-title">6월 3일 수요일</div><div class="day-theme">🛫 오설록 들러 복귀</div></div>
   </div>
 
@@ -798,7 +904,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
     <div class="timeline-item">
       <div class="timeline-dot stay"></div>
       <div class="accom-card">
-        <div class="accom-title">🏠 무문스테이 체크아웃 <span style="font-size:12px;color:#7c3aed;font-weight:600">09:30</span></div>
+        <div class="accom-title">🏠 무문스테이 체크아웃 <span style="font-size:12px;color:#5e4a6e;font-weight:600">09:30</span></div>
         <div class="accom-detail">짐 정리·카니발 적재 후 출발</div>
       </div>
     </div>
@@ -895,40 +1001,6 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
   </div>
 </div>
 
-<!-- TIPS -->
-<div class="tips-card">
-  <div class="tips-header"><span style="font-size:24px">💡</span><h3>여행 꿀팁</h3></div>
-  <div class="tips-body">
-    <div class="tip-category">
-      <div class="tip-cat-title">🚗 카니발 운행</div>
-      <ul class="tip-list">
-        <li>7명 + 짐 → 캐리어 개수 미리 파악, 루프박스 고려</li>
-        <li>성산까지 편도 1.5시간, 차 안에서 음료·간식 준비</li>
-        <li>무문스테이 진입로 좁고 어두움 → 매일 20:00 전 복귀</li>
-        <li>주차는 대부분 무료 or 소액 (현금 소액 준비)</li>
-      </ul>
-    </div>
-    <div class="tip-category">
-      <div class="tip-cat-title">🌤️ 날씨 & 시기</div>
-      <ul class="tip-list">
-        <li>5월 말~6월 초: 수국 절정 시즌 → 카멜리아힐 필수</li>
-        <li>장마 직전이라 날씨 맑은 편이나 소나기 가능성 주의</li>
-        <li>사계해변·외돌개: 바람 강할 수 있어 얇은 겉옷 필수</li>
-        <li>비 오면 플랜B: 본태박물관 (숙소 5분, 안도 다다오 설계)</li>
-      </ul>
-    </div>
-    <div class="tip-category">
-      <div class="tip-cat-title">🐟 동복리 해녀촌 안내</div>
-      <ul class="tip-list">
-        <li>화요일 휴무 — 6/1(일요일)은 정상 영업</li>
-        <li>현금 결제 권장 (카드 안 되는 경우 있음)</li>
-        <li>전복죽·성게미역국은 재료 소진 시 마감, 오전 중 방문 유리</li>
-        <li>성산일출봉에서 북쪽으로 차로 약 30분</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
 <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -938,44 +1010,44 @@ var maps = {};
 var DAY_DATA = {
   day1: {
     points: [
-      {lat:33.511,lng:126.493,label:'제주공항',icon:'✈️',color:'#0a7ea4'},
-      {lat:33.508,lng:126.480,label:'점심 · 양식당',icon:'🍝',color:'#f97316'},
-      {lat:33.3895,lng:126.2393,label:'한림공원',icon:'🌿',color:'#16a34a'},
-      {lat:33.2663,lng:126.3008,label:'무문스테이',icon:'🏠',color:'#7c3aed'},
-      {lat:33.2231,lng:126.2975,label:'사계해변',icon:'🌅',color:'#0a7ea4'},
-      {lat:33.2357,lng:126.3124,label:'저녁 · 순천미향',icon:'🥩',color:'#f97316'}
+      {lat:33.511,lng:126.493,label:'제주공항',icon:'✈️',color:'#1f5d4a'},
+      {lat:33.508,lng:126.480,label:'점심 · 올래국수',icon:'🍜',color:'#c8553d'},
+      {lat:33.3895,lng:126.2393,label:'한림공원',icon:'🌿',color:'#3d6e4d'},
+      {lat:33.2663,lng:126.3008,label:'무문스테이',icon:'🏠',color:'#5e4a6e'},
+      {lat:33.2231,lng:126.2975,label:'사계해변',icon:'🌅',color:'#1f5d4a'},
+      {lat:33.2357,lng:126.3124,label:'저녁 · 순천미향',icon:'🥩',color:'#c8553d'}
     ]
   },
   day2: {
     points: [
-      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#7c3aed'},
-      {lat:33.4524,lng:126.9247,label:'광치기해변',icon:'🏖️',color:'#16a34a'},
-      {lat:33.4581,lng:126.9425,label:'성산일출봉',icon:'🏔️',color:'#0a7ea4'},
-      {lat:33.5536,lng:126.7099,label:'점심 · 동복리 해녀촌',icon:'🌊',color:'#f97316'},
-      {lat:33.4242,lng:126.9311,label:'섭지코지',icon:'🌊',color:'#0a7ea4'},
-      {lat:33.3279,lng:126.8375,label:'표선해비치',icon:'🏖️',color:'#16a34a'},
-      {lat:33.2663,lng:126.3008,label:'무문스테이 · 바베큐',icon:'🥩',color:'#dc2626'}
+      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#5e4a6e'},
+      {lat:33.4524,lng:126.9247,label:'광치기해변',icon:'🏖️',color:'#3d6e4d'},
+      {lat:33.4581,lng:126.9425,label:'성산일출봉',icon:'🏔️',color:'#1f5d4a'},
+      {lat:33.5536,lng:126.7099,label:'점심 · 동복리 해녀촌',icon:'🌊',color:'#c8553d'},
+      {lat:33.4242,lng:126.9311,label:'섭지코지',icon:'🌊',color:'#1f5d4a'},
+      {lat:33.3279,lng:126.8375,label:'표선해비치',icon:'🏖️',color:'#3d6e4d'},
+      {lat:33.2663,lng:126.3008,label:'무문스테이 · 바베큐',icon:'🥩',color:'#a8453a'}
     ]
   },
   day3: {
     points: [
-      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#7c3aed'},
-      {lat:33.2898,lng:126.3683,label:'카멜리아힐',icon:'🌸',color:'#be185d'},
-      {lat:33.264,lng:126.390,label:'점심 · 그때그집',icon:'🐷',color:'#f97316'},
-      {lat:33.238,lng:126.4255,label:'대포 주상절리',icon:'🪨',color:'#0a7ea4'},
-      {lat:33.2391,lng:126.5448,label:'외돌개',icon:'🌊',color:'#0a7ea4'},
-      {lat:33.246,lng:126.553,label:'천지연 폭포',icon:'💧',color:'#16a34a'},
-      {lat:33.2375,lng:126.5598,label:'새연교·새섬',icon:'🌉',color:'#7c3aed'},
-      {lat:33.2487,lng:126.5641,label:'올레시장 · 회 포장',icon:'🐟',color:'#0891b2'},
-      {lat:33.2663,lng:126.3008,label:'무문스테이 · 회 파티',icon:'🐟',color:'#dc2626'}
+      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#5e4a6e'},
+      {lat:33.2898,lng:126.3683,label:'카멜리아힐',icon:'🌸',color:'#9c5a70'},
+      {lat:33.264,lng:126.390,label:'점심 · 갈치왕',icon:'🐟',color:'#c8553d'},
+      {lat:33.238,lng:126.4255,label:'대포 주상절리',icon:'🪨',color:'#1f5d4a'},
+      {lat:33.2391,lng:126.5448,label:'외돌개',icon:'🌊',color:'#1f5d4a'},
+      {lat:33.246,lng:126.553,label:'천지연 폭포',icon:'💧',color:'#3d6e4d'},
+      {lat:33.2375,lng:126.5598,label:'새연교·새섬',icon:'🌉',color:'#5e4a6e'},
+      {lat:33.2487,lng:126.5641,label:'올레시장 · 회 포장',icon:'🐟',color:'#3a6e54'},
+      {lat:33.2663,lng:126.3008,label:'무문스테이 · 회 파티',icon:'🐟',color:'#a8453a'}
     ]
   },
   day4: {
     points: [
-      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#7c3aed'},
-      {lat:33.3059,lng:126.2894,label:'오설록 티뮤지엄',icon:'🍵',color:'#16a34a'},
-      {lat:33.508,lng:126.480,label:'점심 · 노도고등어회',icon:'🐟',color:'#f97316'},
-      {lat:33.511,lng:126.493,label:'제주공항',icon:'✈️',color:'#0a7ea4'}
+      {lat:33.2663,lng:126.3008,label:'무문스테이 출발',icon:'🏠',color:'#5e4a6e'},
+      {lat:33.3059,lng:126.2894,label:'오설록 티뮤지엄',icon:'🍵',color:'#3d6e4d'},
+      {lat:33.508,lng:126.480,label:'점심 · 노도고등어회',icon:'🐟',color:'#c8553d'},
+      {lat:33.511,lng:126.493,label:'제주공항',icon:'✈️',color:'#1f5d4a'}
     ]
   }
 };
@@ -1018,7 +1090,7 @@ function initMap(dayId) {
   }).addTo(map);
 
   var latlngs = pts.map(function(p){return[p.lat,p.lng]});
-  L.polyline(latlngs,{color:'#0a7ea4',weight:3,opacity:.7,dashArray:'8,5'}).addTo(map);
+  L.polyline(latlngs,{color:'#1f5d4a',weight:3,opacity:.7,dashArray:'8,5'}).addTo(map);
 
   pts.forEach(function(p,i){
     L.marker([p.lat,p.lng],{icon:createNumberedIcon(i,p.color)})
@@ -1043,10 +1115,17 @@ function showDay(dayId, btn) {
 
 function toggleAlt(btn) {
   var content = btn.nextElementSibling;
+  if(!content || !content.classList.contains('alt-content')) return;
   var isOpen = content.classList.contains('visible');
   content.classList.toggle('visible',!isOpen);
   btn.classList.toggle('open',!isOpen);
-  btn.querySelector('span:first-child').textContent = isOpen ? '대안 보기' : '닫기';
+  // preserve custom labels — only toggle the default "대안 보기" ↔ "닫기"
+  var firstSpan = btn.querySelector('span:first-child');
+  if(firstSpan){
+    var t = firstSpan.textContent;
+    if(t === '대안 보기') firstSpan.textContent = '닫기';
+    else if(t === '닫기') firstSpan.textContent = '대안 보기';
+  }
 }
 
 window.addEventListener('scroll',function(){
